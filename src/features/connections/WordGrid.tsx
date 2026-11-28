@@ -1,11 +1,11 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 
-import { CATEGORY_BACKGROUND_CLASSES } from "@/features/connections/category-colors";
 import {
   type ConnectionsGameState,
   displayWordOrder,
 } from "@/features/connections/game-state";
 import { WordCard } from "@/features/connections/WordCard";
+import { CATEGORY_BACKGROUND_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import type { ConnectionsPuzzle } from "#shared/types.js";
 

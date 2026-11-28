@@ -11,12 +11,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { CATEGORY_BACKGROUND_CLASSES } from "@/features/connections/category-colors";
 import {
   difficultyLabel,
   formatPercent,
   loadConnectionsStats,
-} from "@/features/connections/stats-api";
+} from "@/features/stats/stats-api";
+import { CATEGORY_BACKGROUND_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import { formatDate } from "#shared/date.js";
 import type { ConnectionsStats } from "#shared/types.js";

@@ -23,7 +23,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
-import { LINK_SOURCES } from "@/features/connections/links";
+import { LINK_SOURCES } from "@/features/research-links/links";
 import {
   type AppSettings,
   enabledSourceCount,

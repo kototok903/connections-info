@@ -3,10 +3,7 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  difficultyLabel,
-  formatPercent,
-} from "@/features/connections/stats-api";
+import { difficultyLabel, formatPercent } from "@/features/stats/stats-api";
 import { cacheHeaderFor, GET, parseNytStats } from "#api/stats.js";
 
 const nytStats: unknown = JSON.parse(

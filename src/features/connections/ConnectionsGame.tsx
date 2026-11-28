@@ -8,9 +8,9 @@ import {
 } from "@/features/connections/game-state";
 import { GameActions } from "@/features/connections/GameActions";
 import { PastGuesses } from "@/features/connections/PastGuesses";
-import { ResearchLinks } from "@/features/connections/ResearchLinks";
 import { ResultsDialog } from "@/features/connections/ResultsDialog";
 import { WordGrid } from "@/features/connections/WordGrid";
+import { ResearchLinks } from "@/features/research-links/ResearchLinks";
 import type { PastGuessesOrder } from "@/features/settings/settings-store";
 import type { ConnectionsPuzzle, LinkSourceId } from "#shared/types.js";
 

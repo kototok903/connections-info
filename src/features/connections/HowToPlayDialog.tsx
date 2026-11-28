@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { CATEGORY_BACKGROUND_CLASSES } from "@/features/connections/category-colors";
+import { CATEGORY_BACKGROUND_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import { CONNECTION_COLORS } from "#shared/types.js";
 

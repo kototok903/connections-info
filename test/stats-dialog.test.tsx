@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { StatsDialog } from "@/features/connections/StatsDialog";
+import { StatsDialog } from "@/features/stats/StatsDialog";
 import type { ConnectionsStats } from "#shared/types.js";
 
 const fetchMock = vi.fn<typeof fetch>();

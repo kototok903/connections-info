@@ -1,4 +1,4 @@
-import { DEFAULT_LINK_SOURCE_IDS } from "@/features/connections/links";
+import { DEFAULT_LINK_SOURCE_IDS } from "@/features/research-links/links";
 import { LINK_SOURCE_IDS, type LinkSourceId } from "#shared/types.js";
 import { isRecord } from "#shared/utils.js";
 

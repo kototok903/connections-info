@@ -2,7 +2,7 @@ import { motion, useAnimate } from "motion/react";
 import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import { useFitText } from "@/features/connections/useFitText";
+import { useFitText } from "@/hooks/useFitText";
 import { cn } from "@/lib/utils";
 
 type WordCardProps = {

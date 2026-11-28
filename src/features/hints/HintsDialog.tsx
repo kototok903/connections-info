@@ -11,8 +11,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { CATEGORY_BACKGROUND_CLASSES } from "@/features/connections/category-colors";
-import { loadConnectionsHints } from "@/features/connections/hints-api";
+import { loadConnectionsHints } from "@/features/hints/hints-api";
+import { CATEGORY_BACKGROUND_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import type { ConnectionsHints } from "#shared/types.js";
 

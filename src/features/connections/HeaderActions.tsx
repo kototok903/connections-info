@@ -15,15 +15,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { HintsDialog } from "@/features/connections/HintsDialog";
 import { HowToPlayDialog } from "@/features/connections/HowToPlayDialog";
-import { StatsDialog } from "@/features/connections/StatsDialog";
+import { HintsDialog } from "@/features/hints/HintsDialog";
 import type {
   AppSettings,
   PastGuessesOrder,
   Theme,
 } from "@/features/settings/settings-store";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
+import { StatsDialog } from "@/features/stats/StatsDialog";
 import type { LinkSourceId } from "#shared/types.js";
 
 type HeaderActionsProps = {

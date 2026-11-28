@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { Favicon } from "@/components/Favicon";
 import { buttonVariants } from "@/components/ui/button";
-import { linksForWord } from "@/features/connections/links";
+import { linksForWord } from "@/features/research-links/links";
 import { cn } from "@/lib/utils";
 import type { LinkSourceId } from "#shared/types.js";
 

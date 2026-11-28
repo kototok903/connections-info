@@ -1,9 +1,9 @@
 import { ClockArrowDownIcon, ClockArrowUpIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { CATEGORY_TEXT_CLASSES } from "@/features/connections/category-colors";
 import type { GameGuess } from "@/features/connections/game-state";
 import type { PastGuessesOrder } from "@/features/settings/settings-store";
+import { CATEGORY_TEXT_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import type { ConnectionColor, ConnectionsPuzzle } from "#shared/types.js";
 

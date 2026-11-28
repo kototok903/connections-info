@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { linksForWord } from "@/features/connections/links";
+import { linksForWord } from "@/features/research-links/links";
 
 describe("linksForWord", () => {
   it("builds research links for a word", () => {

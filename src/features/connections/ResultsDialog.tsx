@@ -9,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CATEGORY_BACKGROUND_CLASSES } from "@/features/connections/category-colors";
 import {
   categoryForPosition,
   type GameGuess,
@@ -18,6 +17,7 @@ import {
   resultsShareText,
   shareResultsText,
 } from "@/features/connections/results-share";
+import { CATEGORY_BACKGROUND_CLASSES } from "@/lib/category-colors";
 import { cn } from "@/lib/utils";
 import type { ConnectionsPuzzle } from "#shared/types.js";
 
