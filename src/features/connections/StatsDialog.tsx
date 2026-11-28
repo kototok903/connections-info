@@ -108,7 +108,7 @@ export function StatsDialog({
       >
         <ChartColumnIcon />
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
+      <DialogContent className="max-h-[calc(100svh-2rem)] grid-rows-[auto_minmax(0,1fr)] sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Statistics</DialogTitle>
           <DialogDescription render={<div />}>
@@ -122,29 +122,31 @@ export function StatsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {request.status === "loading" || request.status === "idle" ? (
-          <p role="status" className="text-sm text-muted-foreground">
-            Loading statistics...
-          </p>
-        ) : null}
-
-        {request.status === "error" ? (
-          <div className="flex flex-col items-start gap-3">
-            <p role="alert" className="text-sm text-destructive">
-              {request.error}
+        <div className="-mx-2 -mb-2 min-h-0 overflow-y-auto px-4 pb-4">
+          {request.status === "loading" || request.status === "idle" ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              Loading statistics...
             </p>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setAttempt((value) => value + 1)}
-            >
-              <RotateCwIcon data-icon="inline-start" />
-              Try again
-            </Button>
-          </div>
-        ) : null}
+          ) : null}
 
-        {stats ? <StatsContent stats={stats} /> : null}
+          {request.status === "error" ? (
+            <div className="flex flex-col items-start gap-3">
+              <p role="alert" className="text-sm text-destructive">
+                {request.error}
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAttempt((value) => value + 1)}
+              >
+                <RotateCwIcon data-icon="inline-start" />
+                Try again
+              </Button>
+            </div>
+          ) : null}
+
+          {stats ? <StatsContent stats={stats} /> : null}
+        </div>
       </DialogContent>
     </Dialog>
   );
