@@ -1,4 +1,5 @@
 import {
+  ChartColumnIcon,
   CircleHelpIcon,
   EllipsisVerticalIcon,
   LightbulbIcon,
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { HintsDialog } from "@/features/connections/HintsDialog";
 import { HowToPlayDialog } from "@/features/connections/HowToPlayDialog";
+import { StatsDialog } from "@/features/connections/StatsDialog";
 import type {
   AppSettings,
   PastGuessesOrder,
@@ -47,6 +49,7 @@ export function HeaderActions({
 }: HeaderActionsProps) {
   const [hintsOpen, setHintsOpen] = useState(false);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
@@ -55,6 +58,12 @@ export function HeaderActions({
         date={date}
         open={hintsOpen}
         onOpenChange={setHintsOpen}
+        triggerClassName="hidden sm:inline-flex"
+      />
+      <StatsDialog
+        date={date}
+        open={statsOpen}
+        onOpenChange={setStatsOpen}
         triggerClassName="hidden sm:inline-flex"
       />
       <HowToPlayDialog
@@ -93,6 +102,10 @@ export function HeaderActions({
             <DropdownMenuItem onClick={() => setHintsOpen(true)}>
               <LightbulbIcon />
               Hints
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setStatsOpen(true)}>
+              <ChartColumnIcon />
+              Statistics
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setHowToPlayOpen(true)}>
               <CircleHelpIcon />

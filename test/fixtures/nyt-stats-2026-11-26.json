@@ -1,0 +1,41 @@
+{
+  "success": 722948,
+  "failure": 277052,
+  "complete": 1000000,
+  "totalPlayers": 1004999,
+  "mistakes": {
+    "0": 257028,
+    "1": 202544,
+    "2": 158049,
+    "3": 105327,
+    "4": 277052
+  },
+  "categoryPercentiles": {
+    "yellow": 60,
+    "green": 9,
+    "blue": 60,
+    "purple": 47,
+    "win": 45
+  },
+  "firstColor": {
+    "0": 208308,
+    "1": 329596,
+    "2": 11589,
+    "3": 173455,
+    "undefined": null
+  },
+  "lastColor": {
+    "0": 39709,
+    "1": 26217,
+    "2": 582281,
+    "3": 74742
+  },
+  "found": {
+    "0": 862890,
+    "1": 948114,
+    "2": 726251,
+    "3": 736157
+  },
+  "mistakenGuessesCount": 1942831,
+  "oneAwayGuessesCount": 1016643
+}

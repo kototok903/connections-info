@@ -58,3 +58,25 @@ export type WordLink = {
   label: string;
   href: string;
 };
+
+export type ConnectionsCategoryStats = {
+  color: ConnectionColor;
+  /** Percentile vs. other days' groups of the same color; higher is harder. */
+  difficulty: number | null;
+  /** Share of games that solved this group first. */
+  first: number;
+  /** Share of games that solved this group last. */
+  last: number;
+};
+
+export type ConnectionsStats = {
+  categories: ConnectionsCategoryStats[];
+  date: string;
+  games: number;
+  isLive: boolean;
+  /** Share of games by mistakes made: 0, 1, 2, 3, then lost. */
+  mistakes: [number, number, number, number, number];
+  oneAwayRate: number;
+  winRate: number;
+  wrongGuessRate: number;
+};
