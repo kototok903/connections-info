@@ -22,7 +22,6 @@ export type ConnectionsGameState = {
   guesses: GameGuess[];
   mistakesRemaining: number | null;
   resolvingColor: ConnectionColor | null;
-  /** Always kept in board order (see displayWordOrder), never click order. */
   selectedPositions: number[];
   solvedColors: ConnectionColor[];
   stashedGroups: number[][];

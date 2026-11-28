@@ -1,7 +1,8 @@
 import { motion, useAnimate } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useFitText } from "@/features/connections/useFitText";
 import { cn } from "@/lib/utils";
 
 type WordCardProps = {
@@ -22,6 +23,8 @@ export function WordCard({
   word,
 }: WordCardProps) {
   const [scope, animate] = useAnimate();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const fontSize = useFitText(buttonRef, word);
 
   useEffect(() => {
     if (shakeId === null) {
@@ -44,6 +47,7 @@ export function WordCard({
       }}
     >
       <Button
+        ref={buttonRef}
         type="button"
         variant="tile"
         size="tile"
@@ -57,7 +61,7 @@ export function WordCard({
             "inset-ring-2 inset-ring-foreground/15 aria-pressed:inset-ring-primary-foreground/40"
         )}
       >
-        <span className="wrap-anywhere">{word}</span>
+        <span style={fontSize ? { fontSize } : undefined}>{word}</span>
       </Button>
     </motion.div>
   );

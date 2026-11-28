@@ -35,7 +35,7 @@ export function WordGrid({
       <motion.section
         layout
         aria-label="Puzzle words"
-        className="mx-auto grid w-full max-w-148 grid-cols-4 gap-1.5"
+        className="mx-auto grid w-full max-w-148 grid-cols-4 gap-1 sm:gap-1.5"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {game.solvedColors.map((color) => {
