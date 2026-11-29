@@ -122,7 +122,7 @@ export function StatsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="-mx-2 -mb-2 min-h-0 overflow-y-auto px-4 pb-4">
+        <div className="-mx-4 min-h-0 overflow-y-auto px-4">
           {request.status === "loading" || request.status === "idle" ? (
             <p role="status" className="text-sm text-muted-foreground">
               Loading statistics...
@@ -172,14 +172,14 @@ function StatsContent({ stats }: { stats: ConnectionsStats }) {
   const topLast = indexOfMax(stats.categories.map(({ last }) => last));
 
   return (
-    <div className="flex flex-col gap-5">
-      <dl className="flex flex-col divide-y">
+    <div className="flex flex-col gap-4">
+      <dl className="flex flex-col divide-y px-2">
         {headline.map(({ value, label }) => (
           <div
             key={label}
-            className="grid grid-cols-[4rem_1fr] items-baseline gap-2.5 py-2 first:pt-0 last:pb-0"
+            className="grid grid-cols-[3.5rem_1fr] items-baseline gap-1.5 py-1.5 first:pt-0 last:pb-0"
           >
-            <dd className="text-2xl font-semibold tracking-tight tabular-nums">
+            <dd className="text-lg font-semibold tracking-tight tabular-nums">
               {formatPercent(value)}
             </dd>
             <dt className="text-sm text-muted-foreground">{label}</dt>
@@ -189,7 +189,7 @@ function StatsContent({ stats }: { stats: ConnectionsStats }) {
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">Mistakes</h3>
-        <dl className="grid grid-cols-[3.25rem_1fr] items-center gap-x-2 gap-y-1.5 text-sm">
+        <dl className="grid grid-cols-[3.25rem_1fr] items-center gap-x-2 gap-y-1.5 px-2 text-sm">
           {stats.mistakes.map((share, index) => {
             const isLost = index === MISTAKE_LABELS.length - 1;
             return (
@@ -218,69 +218,71 @@ function StatsContent({ stats }: { stats: ConnectionsStats }) {
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">Categories</h3>
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-xs text-muted-foreground">
-              <th className="w-6 pb-1.5 font-normal">
-                <span className="sr-only">Color</span>
-              </th>
-              <th className="pb-1.5 text-left font-normal">
-                Difficulty (vs. % of days)
-              </th>
-              <th className="pb-1.5 text-right font-normal">First</th>
-              <th className="pb-1.5 pl-3 text-right font-normal">Last</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stats.categories.map((category, index) => (
-              <tr key={category.color} className="border-t">
-                <td className="py-1.5">
-                  <span
-                    className={cn(
-                      "block size-3.5 rounded-sm",
-                      CATEGORY_BACKGROUND_CLASSES[category.color]
-                    )}
-                  />
-                  <span className="sr-only capitalize">{category.color}</span>
-                </td>
-                <td className="py-1.5">
-                  {category.difficulty === null ? (
-                    <span className="text-muted-foreground">—</span>
-                  ) : (
-                    <span className="flex items-center gap-2">
-                      <span className="w-8 text-right font-semibold tabular-nums">
-                        {Math.round(category.difficulty)}%
-                      </span>
-                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs whitespace-nowrap">
-                        {difficultyLabel(category.difficulty)}
-                      </span>
-                    </span>
-                  )}
-                </td>
-                <td
-                  className={cn(
-                    "py-1.5 text-right tabular-nums",
-                    index === topFirst && "font-semibold"
-                  )}
-                >
-                  {formatPercent(category.first)}
-                </td>
-                <td
-                  className={cn(
-                    "py-1.5 pl-3 text-right tabular-nums",
-                    index === topLast && "font-semibold"
-                  )}
-                >
-                  {formatPercent(category.last)}
-                </td>
+        <div className="flex flex-col gap-2 px-2">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-xs text-muted-foreground">
+                <th className="w-6 pb-1.5 font-normal">
+                  <span className="sr-only">Color</span>
+                </th>
+                <th className="pb-1.5 text-left font-normal">
+                  Difficulty (vs. % of days)
+                </th>
+                <th className="pb-1.5 text-right font-normal">First</th>
+                <th className="pb-1.5 pl-3 text-right font-normal">Last</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="text-xs text-muted-foreground">
-          Difficulty = harder than this % of other days&apos; groups of the same
-          color. First / Last = players who solved it first or last.
-        </p>
+            </thead>
+            <tbody>
+              {stats.categories.map((category, index) => (
+                <tr key={category.color} className="border-t">
+                  <td className="py-1.5">
+                    <span
+                      className={cn(
+                        "block size-3.5 rounded-sm",
+                        CATEGORY_BACKGROUND_CLASSES[category.color]
+                      )}
+                    />
+                    <span className="sr-only capitalize">{category.color}</span>
+                  </td>
+                  <td className="py-1.5">
+                    {category.difficulty === null ? (
+                      <span className="text-muted-foreground">—</span>
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        <span className="w-8 text-right font-semibold tabular-nums">
+                          {Math.round(category.difficulty)}%
+                        </span>
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs whitespace-nowrap">
+                          {difficultyLabel(category.difficulty)}
+                        </span>
+                      </span>
+                    )}
+                  </td>
+                  <td
+                    className={cn(
+                      "py-1.5 text-right tabular-nums",
+                      index === topFirst && "font-semibold"
+                    )}
+                  >
+                    {formatPercent(category.first)}
+                  </td>
+                  <td
+                    className={cn(
+                      "py-1.5 pl-3 text-right tabular-nums",
+                      index === topLast && "font-semibold"
+                    )}
+                  >
+                    {formatPercent(category.last)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-xs text-muted-foreground">
+            Difficulty = harder than this % of other days&apos; groups of the
+            same color. First / Last = players who solved it first or last.
+          </p>
+        </div>
       </section>
 
       <Separator />

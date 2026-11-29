@@ -89,7 +89,7 @@ export function SettingsDialog({
           <DialogTitle>Settings</DialogTitle>
         </DialogHeader>
 
-        <div className="-mx-2 flex min-h-0 flex-col gap-1 overflow-x-hidden overflow-y-auto px-2">
+        <div className="-mx-4 flex min-h-0 flex-col gap-1 overflow-x-hidden overflow-y-auto px-4">
           <div className="flex items-center justify-between gap-2 p-2">
             <span id="theme-label" className="text-sm leading-snug font-medium">
               Theme
